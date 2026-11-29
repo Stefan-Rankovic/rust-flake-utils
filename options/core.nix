@@ -42,10 +42,12 @@ in
                 in
                 types.either actualType (types.functionTo actualType);
             default = { };
-            example = pkgs: {
-                SOME_ENV_VAR = "value";
-                nativeBuildInputs = with pkgs; [ mold ];
-            };
+            example = lib.literalExpression ''
+                pkgs: {
+                    SOME_ENV_VAR = "value";
+                    nativeBuildInputs = with pkgs; [ mold ];
+                }
+            '';
             description = "Extra args for every crane call (`buildInputs`, `nativeBuildInputs`, env vars, etc.). If it's a function, it should take `pkgs`.";
         };
         extraMeta = mkOption {

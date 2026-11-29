@@ -34,9 +34,13 @@ in
         };
 
         extraArgs = mkOption {
-            type = types.attrsOf types.raw;
+            type =
+                let
+                    actualType = types.attrsOf types.raw;
+                in
+                types.either actualType (types.functionTo actualType);
             default = { };
-            description = "Extra args for every crane call (`buildInputs`, `nativeBuildInputs`, env vars, etc.).";
+            description = "Extra args for every crane call (`buildInputs`, `nativeBuildInputs`, env vars, etc.). If it's a function, it should take `pkgs`.";
         };
         extraMeta = mkOption {
             type = types.attrsOf types.raw;

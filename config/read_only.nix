@@ -65,7 +65,7 @@ in
                     src = if gcfg.cleanSource then craneLib.cleanCargoSource gcfg.src else gcfg.src;
                     strictDeps = true;
                 }
-                // gcfg.extraArgs;
+                // (if builtins.isFunction gcfg.extraArgs then gcfg.extraArgs pkgs else gcfg.extraArgs);
 
             mkArtifacts =
                 {

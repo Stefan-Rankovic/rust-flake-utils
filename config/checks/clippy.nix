@@ -29,7 +29,7 @@ in
                 { enable, ... }:
                 assert builtins.isBool enable;
                 enable
-            ) gcfg.checks.clippy.custom;
+            ) gcfg.checks.clippy.list;
         in
         {
             checks = lib.mkIf gcfg.enable (

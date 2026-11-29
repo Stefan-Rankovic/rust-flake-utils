@@ -131,7 +131,7 @@ in
             };
         };
 
-        custom = mkOption {
+        list = mkOption {
             type = types.attrsOf customEntryType;
             default = { };
             apply =
@@ -156,7 +156,7 @@ in
                     };
                 in
                 if collisions != [ ] then
-                    throw "${extraLib.cfgName}: `${extraLib.cfgName}.checks.clippy.custom` uses names meant for presets: ${lib.concatStringsSep ", " collisions}."
+                    throw "${extraLib.cfgName}: `${extraLib.cfgName}.checks.clippy.list` uses names meant for presets: ${lib.concatStringsSep ", " collisions}."
                 else
                     presetEntries // prePresets;
         };

@@ -52,12 +52,12 @@ let
                     type = types.bool;
                     default = true;
                     example = false;
-                    description = "Whether to use the global `clippyToml` configuration (`config.checks.clippy.global.clippyToml`).";
+                    description = "Whether to use the global `clippyToml` configuration (`config.${extraLib.cfgName}.checks.clippy.global.clippyToml`).";
                 };
                 useDefaults = mkOption {
                     type = types.bool;
                     default = config.clippy.global.useDefaults.clippyToml;
-                    defaultText = lib.literalExpression "config.checks.clippy.global.useDefaults.clippyToml";
+                    defaultText = lib.literalExpression "config.${extraLib.cfgName}.checks.clippy.global.useDefaults.clippyToml";
                     example = !config.clippy.global.useDefaults.clippyToml;
                     description = "Whether to use the default `clippyToml` settings. In this context, \"default\" refers to the settings I like to use.";
                 };
@@ -72,12 +72,12 @@ let
                     type = types.bool;
                     default = true;
                     example = false;
-                    description = "Whether to use the global `lints` configuration (`config.checks.clippy.global.lints`).";
+                    description = "Whether to use the global `lints` configuration (`config.${extraLib.cfgName}.checks.clippy.global.lints`).";
                 };
                 useDefaults = mkOption {
                     type = types.bool;
                     default = config.clippy.global.useDefaults.lints;
-                    defaultText = lib.literalExpression "config.checks.clippy.global.useDefaults.lints";
+                    defaultText = lib.literalExpression "config.${extraLib.cfgName}.checks.clippy.global.useDefaults.lints";
                     description = "Whether to use the default `lints` configuration. In this context, \"default\" refers to the configuration I like to use.";
                 };
                 settings = mkOption {

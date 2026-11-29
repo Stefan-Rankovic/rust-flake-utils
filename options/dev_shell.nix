@@ -22,5 +22,11 @@ in
             default = { };
             description = "Gets passed to `craneLib.devShell` directly. Set `inputsFrom` or `packages`, for example.";
         };
+        fromChecks = mkOption {
+            type = types.bool;
+            default = false;
+            example = true;
+            description = "Whether to define the `checks` argument when calling `craneLib.devShell`.";
+        };
     };
 }

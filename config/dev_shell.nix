@@ -24,7 +24,10 @@ in
         in
         {
             devShells = lib.mkIf (gcfg.enable && gcfg.devShell.enable) {
-                default = pcfg.craneLib.devShell ({ inherit (pconfig) checks; } // gcfg.devShell.extraCraneArgs);
+                default = pcfg.craneLib.devShell (
+                    (lib.optionalAttrs gcfg.devShell.fromChecks { inherit (pconfig) checks; })
+                    // gcfg.devShell.extraCraneArgs
+                );
             };
         };
 }

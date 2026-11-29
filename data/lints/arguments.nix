@@ -102,7 +102,7 @@ let
             ) groupedByLogName
         else
             throw ''
-                ${extraLib.cfgName}: `custom-clippy` lint configuration contains lints/groups with duplicate names across categories.
+                ${extraLib.cfgName}: lint configuration contains lints/groups with duplicate names across categories.
                 The duplicated names are (each name is prefixed and suffixed by the ` character):
                 ${lib.concatMapStringsSep "\n" (
                     duplicateName:

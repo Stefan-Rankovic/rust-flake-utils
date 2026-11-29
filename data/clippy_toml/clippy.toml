@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Stefan Rankovic <stefi.rankovic@proton.me>
+
+allowed-idents-below-min-chars        = ["x", "y", "z", "n"]
+inherent-impl-lint-scope              = "module"
+module-items-ordered-within-groupings = ["modules", "use"]

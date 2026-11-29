@@ -69,7 +69,7 @@ in
                                 (lintsData.mkArguments {
                                     base = if lints.useDefaults then lintsData.rawList else { };
                                     additional = lib.recursiveUpdate (lib.optionalAttrs lints.useGlobal (extraLib.rmNullsRecursive gcfg.checks.clippy.global.lints)) (
-                                        extraLib.rmNullsRecursive lints.custom
+                                        extraLib.rmNullsRecursive lints.settings
                                     );
                                 }).asString;
                         }

@@ -25,7 +25,7 @@ let
         strict-clippy = {
             default = true;
             description = "Same as `clippy`, but with `--deny=warnings`.";
-            entry.lints.custom.rust.groups.warnings.level = "deny";
+            entry.lints.settings.rust.groups.warnings.level = "deny";
         };
     };
     presetBase = {
@@ -80,7 +80,7 @@ let
                     defaultText = lib.literalExpression "config.checks.clippy.global.useDefaults.lints";
                     description = "Whether to use the default `lints` configuration. In this context, \"default\" refers to the configuration I like to use.";
                 };
-                custom = mkOption {
+                settings = mkOption {
                     type = lintsDefType;
                     default = { };
                     description = "Custom configuration for `lints`. Overrides everything else.";
@@ -116,6 +116,7 @@ in
                 lints = mkOption {
                     type = types.bool;
                     default = true;
+                    example = false;
                     description = "The default value of each check's `lints.useDefaults`.";
                 };
             };

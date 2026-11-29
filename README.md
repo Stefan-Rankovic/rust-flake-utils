@@ -61,8 +61,8 @@ use [`Direnv`](https://github.com/direnv/direnv)), and build the packages with
 _Why should you use this?_
 
 There's no reason to repeat the exact same configuration for the tenth time
-across different projects. It would be better to just set 5 `enable` options to
-`true` and be done with it.
+across different projects. It would be better to just set five `enable` options
+to `true` and be done with it.
 
 Although there is other configuration apart from just `enable = true`, you can
 easily extract that into your own flake (which you can do without

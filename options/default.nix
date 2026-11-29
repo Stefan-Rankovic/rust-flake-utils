@@ -13,48 +13,50 @@ let
     extraLib = import ../extra_lib.nix { inherit lib; };
 in
 {
-    options.${extraLib.cfgName} = mkOption {
-        type = types.submoduleWith {
-            modules = [
-                ./checks
+    options = {
+        ${extraLib.cfgName} = mkOption {
+            type = types.submoduleWith {
+                modules = [
+                    ./checks
 
-                ./core.nix
-                ./dev_shell.nix
-                ./packages.nix
-            ];
+                    ./core.nix
+                    ./dev_shell.nix
+                    ./packages.nix
+                ];
+            };
+            default = { };
         };
-        default = { };
-    };
 
-    options.perSystem = flake-parts-lib.mkPerSystemOption {
-        options.${extraLib.cfgName} = {
-            craneLib = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            commonArgs = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            finalMeta = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            mkArtifacts = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            mkClippy = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            mkPackage = mkOption {
-                type = types.raw;
-                readOnly = true;
-            };
-            testCommonArgs = mkOption {
-                type = types.raw;
-                readOnly = true;
+        perSystem = flake-parts-lib.mkPerSystemOption {
+            options.${extraLib.cfgName} = {
+                craneLib = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                commonArgs = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                finalMeta = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                mkArtifacts = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                mkClippy = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                mkPackage = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
+                testCommonArgs = mkOption {
+                    type = types.raw;
+                    readOnly = true;
+                };
             };
         };
     };

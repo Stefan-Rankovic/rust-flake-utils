@@ -4,7 +4,8 @@
 # Rust Flake Utils
 
 A [flake-parts](https://flake.parts) module to help you with writing
-[crane](https://github.com/ipetkov/crane) flakes for Rust projects.
+[crane](https://github.com/ipetkov/crane) flakes for
+[Rust](https://rust-lang.org/) projects.
 
 ## Quick Start
 

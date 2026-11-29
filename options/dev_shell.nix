@@ -17,10 +17,10 @@ in
             example = true;
             description = "Generate `devShells.default`.";
         };
-        packages = mkOption {
-            type = types.functionTo (types.listOf types.package);
-            default = _pkgs: [ ];
-            description = "Gets passed to `craneLib.devShell` as its `packages` argument.";
+        extraCraneArgs = mkOption {
+            type = types.attrsOf types.anything;
+            default = { };
+            description = "Gets passed to `craneLib.devShell` directly. Set `inputsFrom` or `packages`, for example.";
         };
     };
 }

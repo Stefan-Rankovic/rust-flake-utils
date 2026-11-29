@@ -14,7 +14,6 @@ in
         {
             config,
             lib,
-            pkgs,
             ...
         }:
         let
@@ -25,10 +24,7 @@ in
         in
         {
             devShells = lib.mkIf (gcfg.enable && gcfg.devShell.enable) {
-                default = pcfg.craneLib.devShell {
-                    inherit (pconfig) checks;
-                    packages = gcfg.devShell.packages pkgs;
-                };
+                default = pcfg.craneLib.devShell ({ inherit (pconfig) checks; } // gcfg.devShell.extraCraneArgs);
             };
         };
 }

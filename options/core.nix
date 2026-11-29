@@ -8,6 +8,7 @@
 
 let
     inherit (lib) mkOption types;
+    extraLib = import ../extra_lib.nix { inherit lib; };
 in
 {
     options = {
@@ -15,6 +16,7 @@ in
             type = types.bool;
             default = false;
             example = true;
+            description = "Whether to enable `${extraLib.cfgName}`.";
         };
         src = mkOption {
             type = types.path;

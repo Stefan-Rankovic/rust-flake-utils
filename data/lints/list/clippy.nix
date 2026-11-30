@@ -50,5 +50,6 @@
             todo.level = "warn"; # T
             use_debug.level = "warn"; # T
         };
+        suspicious.blanket_clippy_restriction_lints.level = "allow";
     };
 }

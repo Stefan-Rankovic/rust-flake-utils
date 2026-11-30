@@ -5,7 +5,6 @@ _:
 
 let
     categories = [
-        "cargo"
         "clippy"
         "rust"
     ];

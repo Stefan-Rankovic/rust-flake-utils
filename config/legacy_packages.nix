@@ -21,23 +21,21 @@ in
             gcfg = extraLib.cfg gconfig;
             pcfg = extraLib.cfg config;
         in
-        {
-            legacyPackages = lib.mkIf (gcfg.enable && gcfg.packages.custom.enable) {
-                custom =
-                    {
-                        additionalFeatures ? null,
-                        defaultFeatures ? null,
-                        profile ? null,
-                    }:
-                    assert
-                        builtins.isList additionalFeatures || additionalFeatures == "all" || additionalFeatures == null;
-                    assert builtins.isBool defaultFeatures || defaultFeatures == null;
-                    assert builtins.isString profile || profile == null;
-                    pcfg.mkPackage (
-                        lib.optionalAttrs (additionalFeatures != null) { inherit additionalFeatures; }
-                        // lib.optionalAttrs (defaultFeatures != null) { inherit defaultFeatures; }
-                        // lib.optionalAttrs (profile != null) { inherit profile; }
-                    );
-            };
+        lib.optionalAttrs (gcfg.enable && gcfg.packages.custom.enable) {
+            legacyPackages.custom =
+                {
+                    additionalFeatures ? null,
+                    defaultFeatures ? null,
+                    profile ? null,
+                }:
+                assert
+                    builtins.isList additionalFeatures || additionalFeatures == "all" || additionalFeatures == null;
+                assert builtins.isBool defaultFeatures || defaultFeatures == null;
+                assert builtins.isString profile || profile == null;
+                pcfg.mkPackage (
+                    (lib.optionalAttrs (additionalFeatures != null) { inherit additionalFeatures; })
+                    // (lib.optionalAttrs (defaultFeatures != null) { inherit defaultFeatures; })
+                    // (lib.optionalAttrs (profile != null) { inherit profile; })
+                );
         };
 }

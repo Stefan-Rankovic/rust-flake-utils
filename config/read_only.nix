@@ -92,8 +92,8 @@ in
                 in
                 (lib.optionalAttrs (homepage != null) { inherit homepage; }) // gcfg.extraMeta;
         in
-        {
-            ${extraLib.cfgName} = lib.mkIf gcfg.enable {
+        lib.optionalAttrs gcfg.enable {
+            ${extraLib.cfgName} = {
                 inherit
                     craneLib
                     commonArgs

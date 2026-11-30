@@ -22,12 +22,10 @@ in
             gcfg = extraLib.cfg gconfig;
             pcfg = extraLib.cfg pconfig;
         in
-        {
-            devShells = lib.mkIf (gcfg.enable && gcfg.devShell.enable) {
-                default = pcfg.craneLib.devShell (
-                    (lib.optionalAttrs gcfg.devShell.fromChecks { inherit (pconfig) checks; })
-                    // gcfg.devShell.extraCraneArgs
-                );
-            };
+        lib.optionalAttrs (gcfg.enable && gcfg.devShell.enable) {
+            devShells.default = pcfg.craneLib.devShell (
+                (lib.optionalAttrs gcfg.devShell.fromChecks { inherit (pconfig) checks; })
+                // gcfg.devShell.extraCraneArgs
+            );
         };
 }

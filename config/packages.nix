@@ -26,25 +26,31 @@ in
             gcfg = extraLib.cfg gconfig;
             pcfg = extraLib.cfg config;
 
-            featureVariants = lib.filter (e: e.enable) [
-                {
-                    inherit (gcfg.packages.noFeatures) enable;
-                    defaultFeatures = false;
-                    suffix = "NoFt";
-                }
-                {
-                    inherit (gcfg.packages.defaultFeatures) enable;
-                    suffix = "DefFt";
-                }
-                {
-                    inherit (gcfg.packages.allFeatures) enable;
-                    additionalFeatures = "all";
-                    suffix = "AllFt";
-                }
-            ];
-        in
-        {
-            packages = lib.mkIf gcfg.enable (
+            featureVariants =
+                lib.filter
+                    (
+                        { enable, ... }:
+                        assert builtins.isBool enable;
+                        enable
+                    )
+                    [
+                        {
+                            inherit (gcfg.packages.noFeatures) enable;
+                            defaultFeatures = false;
+                            suffix = "NoFt";
+                        }
+                        {
+                            inherit (gcfg.packages.defaultFeatures) enable;
+                            suffix = "DefFt";
+                        }
+                        {
+                            inherit (gcfg.packages.allFeatures) enable;
+                            additionalFeatures = "all";
+                            suffix = "AllFt";
+                        }
+                    ];
+
+            packages =
                 (lib.listToAttrs (
                     lib.concatMap (
                         profile:
@@ -56,6 +62,7 @@ in
                                 suffix,
                                 ...
                             }:
+                            assert builtins.isString suffix;
                             {
                                 name = "${profile}${suffix}";
                                 value = pcfg.mkPackage (
@@ -69,7 +76,7 @@ in
                         ) featureVariants
                     ) (if gcfg.packages.perProfile.enable then profiles else [ "release" ])
                 ))
-                // lib.optionalAttrs gcfg.packages.default.enable { default = pcfg.mkPackage { }; }
-            );
-        };
+                // (lib.optionalAttrs gcfg.packages.default.enable { default = pcfg.mkPackage { }; });
+        in
+        lib.optionalAttrs (gcfg.enable && packages != { }) { inherit packages; };
 }

@@ -52,7 +52,7 @@ in
                 settings.formatter.rustfmt.options = lib.mkIf (!gcfg.fmt.rustfmt.config.useProjectToml) (
                     let
                         tomlContents = lib.filterAttrs (_: value: value != null) (
-                            (lib.optionalAttrs gcfg.fmt.rustfmt.config.useDefaults (import ../data/rustfmt_toml { }).asNix)
+                            (lib.optionalAttrs gcfg.fmt.rustfmt.config.useDefault (import ../data/rustfmt_toml { }).asNix)
                             // gcfg.fmt.rustfmt.config.extra
                         );
                     in

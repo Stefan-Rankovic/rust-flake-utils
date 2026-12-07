@@ -11,6 +11,7 @@ _:
         ./checks
 
         ./dev_shell.nix
+        ./fmt.nix
         ./legacy_packages.nix
         ./packages.nix
         (import ./read_only.nix { inherit crane; })

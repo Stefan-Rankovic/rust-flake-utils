@@ -21,6 +21,7 @@ in
 
                     ./core.nix
                     ./dev_shell.nix
+                    ./fmt.nix
                     ./packages.nix
                 ];
             };

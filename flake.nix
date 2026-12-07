@@ -6,9 +6,9 @@
         crane.url = "github:ipetkov/crane";
         flake-parts = {
             url = "github:hercules-ci/flake-parts";
-            inputs.nixpkgs-lib.follows = "nixpkgs-lib";
+            inputs.nixpkgs-lib.follows = "nixpkgs";
         };
-        nixpkgs-lib.url = "github:NixOS/nixpkgs/nixos-unstable";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     };
     outputs =
         inputs@{ flake-parts, ... }:

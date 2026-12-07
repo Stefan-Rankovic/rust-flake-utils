@@ -2,12 +2,14 @@
 # SPDX-FileCopyrightText: Stefan Rankovic <stefi.rankovic@proton.me>
 
 {
-    crane,
+    inputs,
 }:
 
 {
     imports = [
-        (import ./config { inherit crane; })
+        inputs.treefmt-nix.flakeModule
+
+        (import ./config { inherit (inputs) crane; })
         ./options
     ];
 }

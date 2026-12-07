@@ -25,7 +25,10 @@
                 extraLib = import ./extra_lib.nix { inherit lib; };
             in
             {
-                imports = [ flake-parts.flakeModules.flakeModules ];
+                imports = [
+                    flake-parts.flakeModules.flakeModules
+                    inputs.treefmt-nix.flakeModule
+                ];
                 systems = [ ];
                 flake = {
                     data = {
@@ -41,7 +44,7 @@
                                 customArguments = lintsData.mkArguments;
                             };
                     };
-                    flakeModules.default = flake-parts.lib.importApply ./module.nix { inherit (inputs) crane; };
+                    flakeModules.default = flake-parts.lib.importApply ./module.nix { inherit inputs; };
                 };
             }
         );

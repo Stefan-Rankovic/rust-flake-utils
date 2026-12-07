@@ -71,11 +71,9 @@ then import that flake in your projects.
 
 ## Inputs
 
-This flake takes `nixpkgs-lib` (which it passes onto `flake-parts` as well:
-don't worry about overriding that), `crane`, and `flake-parts`. Feel free to
-override all of those (that's what I'm doing).
-
-Your flake must define a `nixpkgs` (not `nixpkgs-lib`) input!
+This flake takes `nixpkgs` (which it passes onto `flake-parts` and `treefmt-nix`
+as well: don't worry about overriding those), `crane`, and `flake-parts`. Feel
+free to override all of those (that's what I'm doing).
 
 ## Documentation
 

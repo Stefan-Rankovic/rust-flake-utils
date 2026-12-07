@@ -102,7 +102,7 @@ in
                     ;
                 mkClippy =
                     {
-                        clippyTomlDir ? null,
+                        clippyTomlDir,
                         extraLintArgs ? "",
                     }:
                     assert builtins.isString extraLintArgs;
@@ -110,6 +110,7 @@ in
                         commonArgs
                         // {
                             CARGO_PROFILE = "dev";
+                            CLIPPY_CONF_DIR = clippyTomlDir;
                             cargoArtifacts = mkArtifacts {
                                 additionalFeatures = "all";
                                 profile = "dev";
@@ -118,7 +119,6 @@ in
                             cargoClippyExtraArgs =
                                 "--all-targets" + (lib.optionalString (extraLintArgs != "") " -- ${extraLintArgs}");
                         }
-                        // (lib.optionalAttrs (clippyTomlDir != null) { CLIPPY_CONF_DIR = clippyTomlDir; })
                     );
                 mkPackage =
                     {

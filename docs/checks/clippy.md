@@ -129,29 +129,7 @@ two reasons.
 
 The solution I came up with was the same as well.
 
-Although, as opposed to lints, your `clippy.toml` will be completely ignored if
-you choose to configure the settings with Nix. That is per-check. So if a check
-doesn't use the default configuration (see
-[Default Settings](#default-settings)), doesn't use the global configuration or
-there isn't one (see [Global Settings](#global-settings)), and doesn't define
-its own configuration, then it will use a `clippy.toml` if available.
-
-> [!NOTE]
-> _If you want to know why that is (you don't have to)._
->
-> Because clippy doesn't accept defining `clippy.toml` options over the CLI,
-> there must exist a `clippy.toml` somewhere. Where? In the nix store.
->
-> The path passed to clippy is that path and, therefore, clippy ignores the
-> `clippy.toml` inside your project.
->
-> To avoid useless entries, a `clippy.toml` is not generated in the nix store if
-> it would be empty. For that reason, a directory containing it also won't
-> exist.
->
-> The directory in the nix store doesn't exist so it can't be passed to clippy.
-> And if no path is passed to it, it uses the default one, which is in the
-> project itself.
+Although, as opposed to lints, your `clippy.toml` will be completely ignored.
 
 To configure things which would use `clippy.toml`, use the
 `rust-flake-utils.checks.clippy.list.<name>.clippyToml.settings`. It's an

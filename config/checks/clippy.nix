@@ -54,16 +54,12 @@ in
                     ''
                 else
                     pcfg.mkClippy {
-                        clippyTomlDir =
-                            if tomlContents == { } then
-                                null
-                            else
-                                pkgs.linkFarm "clippy-conf-${checkName}" [
-                                    {
-                                        name = "clippy.toml";
-                                        path = (pkgs.formats.toml { }).generate "clippy.toml" tomlContents;
-                                    }
-                                ];
+                        clippyTomlDir = pkgs.linkFarm "clippy-conf-${checkName}" [
+                            {
+                                name = "clippy.toml";
+                                path = (pkgs.formats.toml { }).generate "clippy.toml" tomlContents;
+                            }
+                        ];
                         extraLintArgs =
                             (lintsData.mkArguments {
                                 base = if lints.useDefaults then lintsData.rawList else { };

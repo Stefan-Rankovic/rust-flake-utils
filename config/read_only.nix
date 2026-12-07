@@ -116,7 +116,7 @@ in
                             };
                             cargoExtraArgs = mkCargoExtraArgs { additionalFeatures = "all"; };
                             cargoClippyExtraArgs =
-                                "--all-targets" + lib.optionalString (extraLintArgs != "") " -- ${extraLintArgs}";
+                                "--all-targets" + (lib.optionalString (extraLintArgs != "") " -- ${extraLintArgs}");
                         }
                         // (lib.optionalAttrs (clippyTomlDir != null) { CLIPPY_CONF_DIR = clippyTomlDir; })
                     );

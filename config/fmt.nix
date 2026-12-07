@@ -46,8 +46,10 @@ in
                     rustfmt = {
                         enable = lib.mkDefault true;
                         edition = cargoToml.workspace.package.edition or cargoToml.package.edition;
-                        package = lib.mkIf (gcfg.fmt.rustfmt.package != null) (gcfg.fmt.rustfmt.package pkgs);
-                    };
+                    }
+                    // (lib.optionalAttrs (gcfg.fmt.rustfmt.package != null) {
+                        package = gcfg.fmt.rustfmt.package pkgs;
+                    });
                 };
                 settings.formatter.rustfmt.options = lib.mkIf (!gcfg.fmt.rustfmt.config.useProjectToml) (
                     let

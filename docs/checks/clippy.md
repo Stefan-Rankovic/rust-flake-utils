@@ -146,15 +146,15 @@ The default configurations are just ones that I use. They aren't better the
 default ones in clippy by any means, I just like them more.
 
 > [!CAUTION]
-> Be careful with using default lint settings!
+> Be careful with using my default lint settings!
 >
 > They are extremely strict. Your codebase almost certainly won't pass. In fact,
 > it's not strange at all to get hundreds of errors in a codebase where normal
 > clippy would report zero.
 >
 > On the other hand, my default `clippy.toml` configuration is _just_
-> opinionated. It's not possible for a `clippy.toml` configuration to be
-> "strict" anyway (that's nonsense).
+> opinionated (it's not strict). It's not possible for a `clippy.toml`
+> configuration to be "strict" anyway (that's nonsense).
 
 If `...list.<name>.lints.settings` (`...list.<name>.clippyToml.settings`)
 includes a contradictory setting with the default one, the default one is

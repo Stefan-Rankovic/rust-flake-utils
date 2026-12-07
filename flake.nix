@@ -26,6 +26,7 @@
                 flake = {
                     data = {
                         defaultClippyToml = import ./data/clippy_toml { };
+                        defaultRustfmtToml = import ./data/rustfmt_toml { };
                         lints =
                             let
                                 lintsData = import ./data/lints { inherit extraLib lib; };

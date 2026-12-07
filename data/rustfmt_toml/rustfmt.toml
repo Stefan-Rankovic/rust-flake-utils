@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Stefan Rankovic <stefi.rankovic@proton.me>
+
+# normalize_comments = true # too unstable to use
+# normalize_doc_attributes = true # too unstable to use
+error_on_line_overflow      = true                 # unstable
+error_on_unformatted        = true                 # unstable
+fn_params_layout            = "Vertical"
+format_code_in_doc_comments = true                 # unstable
+format_strings              = true                 # unstable
+hex_literal_case            = "Lower"
+float_literal_trailing_zero = "IfNoPostfix"        # unstable
+imports_layout              = "HorizontalVertical" # unstable
+match_block_trailing_comma  = true
+imports_granularity         = "Crate"              # unstable
+newline_style               = "Unix"
+overflow_delimited_expr     = true                 # unstable
+group_imports               = "StdExternalCrate"   # unstable
+unstable_features           = true                 # unstable
+use_field_init_shorthand    = true
+wrap_comments               = true                 # unstable

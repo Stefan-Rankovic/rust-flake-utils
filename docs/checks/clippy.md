@@ -166,6 +166,10 @@ ignore it. For `lints`, instead set the `level` of the lint/group you don't like
 to `"allow"`. The rest of the default configuration will remain (assuming you
 didn't disable it).
 
+> [!WARNING]
+> A change to my default configuration is not considered a breaking change. I
+> will regularly be updating it.
+
 ## Global Settings
 
 `rust-flake-utils.checks.clippy.global.lints`

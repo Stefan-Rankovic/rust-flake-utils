@@ -35,6 +35,7 @@
             missing_inline_in_public_items.level = "allow"; # Possible loss in performance when following lint
             missing_trait_methods.level = "allow"; # N
             mod_module_files.level = "allow"; # N
+            non_ascii_literal.level = "allow"; # N
             panic.level = "warn"; # T
             panic_in_result_fn.level = "warn"; # T
             partial_pub_fields.level = "allow"; # N

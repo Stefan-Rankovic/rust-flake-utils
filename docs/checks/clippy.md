@@ -66,8 +66,8 @@ Inside it, keys are lint/group names and values contain `priority` (int: default
 
 > [!NOTE]
 > Those defaults apply only if they weren't overridden anywhere, which includes
-> my default configuration. So if you have `useDefaults` to `true`, not every
-> lint will be `deny`.
+> my default configuration (see [Default Settings](#default-settings)). So if
+> you have `useDefaults` to `true`, not every lint will be `deny`.
 
 For a clearer explanation, see the source code (`data/lints/list/_def_type.nix`)
 or the example:

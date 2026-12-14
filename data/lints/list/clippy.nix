@@ -45,6 +45,7 @@
             question_mark_used.level = "allow"; # N
             redundant_type_annotations.level = "allow"; # N
             ref_patterns.level = "allow"; # N
+            rest_pattern_accessible_field.level = "allow"; # N
             semicolon_outside_block.level = "allow"; # N
             separated_literal_suffix.level = "allow"; # N
             single_call_fn.level = "allow"; # N

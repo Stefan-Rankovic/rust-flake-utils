@@ -2,5 +2,5 @@
 # SPDX-FileCopyrightText: Stefan Rankovic <stefi.rankovic@proton.me>
 
 allowed-idents-below-min-chars        = ["x", "y", "z", "n"]
-inherent-impl-lint-scope              = "module"
+inherent-impl-lint-scope              = "file"
 module-items-ordered-within-groupings = ["modules", "use"]

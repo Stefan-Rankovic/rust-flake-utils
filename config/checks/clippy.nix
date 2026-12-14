@@ -22,6 +22,7 @@ in
             pcfg = extraLib.cfg config;
             gcfg = extraLib.cfg gconfig;
 
+            clippyTomlData = import ../../data/clippy_toml { };
             lintsData = import ../../data/lints { inherit extraLib lib; };
 
             enabledChecks = lib.filterAttrs (
@@ -40,7 +41,7 @@ in
                 assert builtins.isAttrs lints;
                 let
                     tomlContents = lib.filterAttrs (_: value: value != null) (
-                        (lib.optionalAttrs clippyToml.useDefaults (import ../../data/clippy_toml { }).asNix)
+                        (lib.optionalAttrs clippyToml.useDefaults clippyTomlData.asNix)
                         // (lib.optionalAttrs clippyToml.useGlobal gcfg.checks.clippy.global.clippyToml)
                         // clippyToml.settings
                     );
@@ -54,12 +55,10 @@ in
                     ''
                 else
                     pcfg.mkClippy {
-                        clippyTomlDir = pkgs.linkFarm "clippy-conf-${checkName}" [
-                            {
-                                name = "clippy.toml";
-                                path = (pkgs.formats.toml { }).generate "clippy.toml" tomlContents;
-                            }
-                        ];
+                        clippyTomlDir = clippyTomlData.mkClippyConfDir {
+                            inherit pkgs tomlContents;
+                            dirName = "clippy-conf-${checkName}";
+                        };
                         extraLintArgs =
                             (lintsData.mkArguments {
                                 base = if lints.useDefaults then lintsData.rawList else { };

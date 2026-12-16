@@ -41,7 +41,7 @@
             partial_pub_fields.level = "allow"; # N
             print_stderr.level = "warn"; # T
             pub_use.level = "allow"; # N
-            pub_without_shorthand.level = "allow"; # N
+            pub_with_shorthand.level = "allow"; # N
             question_mark_used.level = "allow"; # N
             redundant_type_annotations.level = "allow"; # N
             ref_patterns.level = "allow"; # N

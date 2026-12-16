@@ -50,6 +50,7 @@
             separated_literal_suffix.level = "allow"; # N
             single_call_fn.level = "allow"; # N
             todo.level = "warn"; # T
+            unreachable.level = "allow"; # N
             use_debug.level = "warn"; # T
         };
         suspicious.blanket_clippy_restriction_lints.level = "allow";
